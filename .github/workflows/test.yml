@@ -29,6 +29,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
         with:
+          coverage: none
           php-version: ${{ matrix.php }}
           tools: composer:v2
           extensions: sodium, iconv, zip, mbstring, phar
