@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
 
       - name: Update Changelog
-        uses: stefanzweifel/changelog-updater-action@a938690fad7edf25368f37e43a1ed1b34303eb36 # v1.12.0
+        uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1.13.4
         with:
           latest-version: ${{ github.event.release.tag_name }}
           release-notes: ${{ github.event.release.body }}
@@ -32,7 +32,7 @@ jobs:
       # main has a ruleset requiring changes to go through a pull request, so a
       # direct push is rejected with GH013. Open a PR instead of pushing.
       - name: Open PR with updated CHANGELOG
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           branch: chore/changelog-${{ github.event.release.tag_name }}
           base: ${{ github.event.repository.default_branch }}
